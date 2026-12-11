@@ -9,12 +9,12 @@ repos:
     hooks:
       - id: markdown-table-formatter
         name: markdown-table-formatter (align columns)
-        entry: npx markdown-table-formatter
+        entry: npx markdown-table-formatter@2.1.0  # pinned: local hook, npx version fixed
         language: system
         types: [markdown]
 
   - repo: https://github.com/igorshubovych/markdownlint-cli
-    rev: v0.49.0
+    rev: v0.50.1
     hooks:
       - id: markdownlint-fix
         # companion: .markdownlint.json must include "MD060": false

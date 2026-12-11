@@ -1,6 +1,6 @@
 ---
 name: dl-kit-linkedin-message
-description: Log a sent LinkedIn Keep-In-Touch (KIT) message in Daylite. Loops per person, prompts for name, opens their LinkedIn profile, prompts for the message text, and creates a "LI message to <First> <Last>" note linked to the person and the KIT project. Use when the user says "KIT message", "log LI message", "keep in touch message", or invokes /dl-kit-linkedin-message.
+description: Log a sent LinkedIn Keep-In-Touch (KIT) message in Daylite. Loops per person, prompts for name, opens their LinkedIn profile, prompts for the message text, and creates a "LI message to <First> <Last>" note record linked to the person record and the KIT project record. Use when the user says "KIT message", "log LI message", "keep in touch message", or invokes /dl-kit-linkedin-message.
 ---
 
 # KIT LinkedIn message logging
@@ -8,7 +8,7 @@ description: Log a sent LinkedIn Keep-In-Touch (KIT) message in Daylite. Loops p
 ## Scope
 
 - Runs as a loop: one person per pass, until Michael says "done".
-- Creates one note per message, linked to the person and to project 10028 ("KIT").
+- Creates one note record per message, linked to the person record and to project record 10028 ("KIT").
 - Does not edit the message text.
 - Uses only the Daylite MCP tools.
 
@@ -50,7 +50,7 @@ Call `create-note` with:
 
 ### 5. Link the note to the person
 
-Call `edit-person` with `id` set to the person ID and `noteIDsToAdd` set to `[noteId]`. This adds the note to the person's notes list. Both links are required.
+Call `edit-person` with `id` set to the person record ID and `noteIDsToAdd` set to `[noteId]`. This adds the note to the person record's notes. Both links are required.
 
 ### 6. Link the note to the KIT project
 
@@ -60,7 +60,7 @@ Before linking, confirm the project name is exactly `KIT`. Do not use a substrin
 
 ### 7. Verify
 
-Call `get-note` on the new ID and check that `people` contains the person and `projects` contains KIT. Call `get-person` and check that the note is in the person's `notes`.
+Call `get-note` on the new record ID and check that `people` contains the person record and `projects` contains the KIT project record. Call `get-person` and check that the note is in the person record's `notes`.
 
 ### 8. Report
 
@@ -77,7 +77,7 @@ Then the next `👤 Name of the person?` prompt.
 ## Hard rules
 
 - Note titles always use the form `LI message to <First> <Last>`. No date and no "(KIT)": the date shows in the view, and the project already implies KIT.
-- Every note gets two links: the person (`noteIDsToAdd` on the person) and project 10028 ("KIT"). Never skip either one.
+- Every note record gets two links: the person record (`noteIDsToAdd` on the person record) and project record 10028 ("KIT"). Never skip either one.
 - Link only to project 10028, whose name is exactly "KIT". Never link to:
   - "KIT 4X via LinkedIn - 2024-07" (77024), which is closed
   - "Keep in touch" (449007)
